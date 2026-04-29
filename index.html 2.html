@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 25.8.4.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.27in 11.69in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { font-size: 10pt; font-family: "Liberation Mono", monospace; background: transparent }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre>
+&lt;!DOCTYPE html&gt;
+
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Noelity - Create Your New Reality&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Jost:wght@200;300;400&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FEFCF8;
+    --sand: #EDE8DF;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --rose: #D4B5A8;
+    --mist: #E8E4DC;
+    --text-dark: #2C2420;
+    --text-mid: #6B5E56;
+    --text-soft: #A8998F;
+    --glow: rgba(201, 169, 110, 0.15);
+    --rose-glow: rgba(212, 181, 168, 0.2);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Jost’, sans-serif;
+background: var(–cream);
+color: var(–text-dark);
+overflow-x: hidden;
+cursor: default;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 200 200’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’ opacity=‘0.03’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 9999;
+opacity: 0.4;
+}
+
+/* ─── SCREENS ─── */
+.screen {
+display: none;
+min-height: 100vh;
+opacity: 0;
+transition: opacity 0.8s ease;
+}
+.screen.active {
+display: flex;
+flex-direction: column;
+opacity: 1;
+}
+
+/* ─── LANDING ─── */
+#screen-landing {
+background: var(–warm-white);
+align-items: center;
+justify-content: center;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.landing-orb {
+position: absolute;
+border-radius: 50%;
+filter: blur(80px);
+pointer-events: none;
+}
+.orb1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(201,169,110,0.12), transparent 70%); top: -100px; right: -100px; animation: drift1 12s ease-in-out infinite; }
+.orb2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(212,181,168,0.18), transparent 70%); bottom: -80px; left: -80px; animation: drift2 15s ease-in-out infinite; }
+.orb3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(201,169,110,0.08), transparent 70%); top: 40%; left: 30%; animation: drift3 10s ease-in-out infinite; }
+
+@keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,20px)} }
+@keyframes drift2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-30px)} }
+@keyframes drift3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,25px)} }
+
+.landing-inner {
+position: relative;
+z-index: 1;
+max-width: 600px;
+padding: 60px 40px;
+}
+
+.brand-word {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(56px, 10vw, 88px);
+font-weight: 300;
+letter-spacing: 0.12em;
+color: var(–text-dark);
+line-height: 1;
+margin-bottom: 16px;
+animation: fadeUp 1.2s ease forwards;
+}
+
+.brand-dash {
+display: block;
+font-family: ‘Jost’, sans-serif;
+font-weight: 200;
+font-size: clamp(11px, 1.8vw, 14px);
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 28px;
+animation: fadeUp 1.2s 0.3s ease both;
+}
+
+.landing-subtitle {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(20px, 3.5vw, 28px);
+font-weight: 300;
+font-style: italic;
+color: var(–text-mid);
+line-height: 1.6;
+margin-bottom: 28px;
+animation: fadeUp 1.2s 0.5s ease both;
+}
+
+.landing-micro {
+font-size: 12px;
+font-weight: 300;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–text-soft);
+margin-bottom: 48px;
+animation: fadeUp 1.2s 0.7s ease both;
+}
+
+.btn-primary {
+display: inline-block;
+padding: 18px 52px;
+background: transparent;
+border: 1px solid var(–gold);
+color: var(–text-dark);
+font-family: ‘Jost’, sans-serif;
+font-size: 12px;
+font-weight: 300;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.4s ease;
+position: relative;
+overflow: hidden;
+animation: fadeUp 1.2s 0.9s ease both;
+}
+.btn-primary::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(201,169,110,0.1), rgba(212,181,168,0.1));
+transform: translateX(-100%);
+transition: transform 0.4s ease;
+}
+.btn-primary:hover { border-color: var(–text-dark); letter-spacing: 0.4em; }
+.btn-primary:hover::before { transform: translateX(0); }
+
+.landing-quote {
+margin-top: 60px;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 14px;
+font-style: italic;
+color: var(–text-soft);
+animation: fadeUp 1.2s 1.1s ease both;
+}
+
+.scroll-hint {
+position: absolute;
+bottom: 40px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+color: var(–text-soft);
+font-size: 10px;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+animation: fadeUp 1.2s 1.3s ease both;
+}
+.scroll-line {
+width: 1px;
+height: 40px;
+background: linear-gradient(to bottom, var(–gold), transparent);
+animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse { 0%,100%{opacity:0.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.2)} }
+
+/* ─── QUIZ ─── */
+#screen-quiz {
+background: var(–warm-white);
+align-items: center;
+justify-content: center;
+min-height: 100vh;
+position: relative;
+overflow: hidden;
+}
+
+.quiz-bg-orb {
+position: absolute;
+width: 600px;
+height: 600px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(212,181,168,0.12), transparent 60%);
+filter: blur(60px);
+top: 50%;
+left: 50%;
+transform: translate(-50%,-50%);
+animation: breathe 6s ease-in-out infinite;
+pointer-events: none;
+}
+@keyframes breathe { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.08)} }
+
+.quiz-container {
+position: relative;
+z-index: 1;
+width: 100%;
+max-width: 640px;
+padding: 60px 40px;
+}
+
+.quiz-progress {
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 52px;
+}
+.quiz-progress-bar {
+flex: 1;
+height: 1px;
+background: var(–mist);
+position: relative;
+overflow: hidden;
+}
+.quiz-progress-fill {
+position: absolute;
+inset: 0;
+background: linear-gradient(to right, var(–gold), var(–rose));
+transform-origin: left;
+transition: transform 0.6s ease;
+}
+.quiz-step-label {
+font-size: 11px;
+letter-spacing: 0.2em;
+color: var(–text-soft);
+white-space: nowrap;
+}
+
+.quiz-question {
+transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.quiz-question.leaving {
+opacity: 0;
+transform: translateY(-20px);
+}
+.quiz-question.entering {
+opacity: 0;
+transform: translateY(20px);
+}
+
+.quiz-label {
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 20px;
+}
+
+.quiz-q {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(24px, 4vw, 36px);
+font-weight: 300;
+color: var(–text-dark);
+line-height: 1.4;
+margin-bottom: 40px;
+}
+
+.quiz-options {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.quiz-option {
+padding: 20px 28px;
+border: 1px solid var(–mist);
+background: transparent;
+cursor: pointer;
+transition: all 0.3s ease;
+text-align: left;
+position: relative;
+overflow: hidden;
+}
+.quiz-option::before {
+content: ‘’;
+position: absolute;
+left: 0;
+top: 0;
+bottom: 0;
+width: 2px;
+background: var(–gold);
+transform: scaleY(0);
+transition: transform 0.3s ease;
+}
+.quiz-option:hover {
+border-color: var(–gold-light);
+background: rgba(201,169,110,0.04);
+}
+.quiz-option:hover::before { transform: scaleY(1); }
+.quiz-option.selected {
+border-color: var(–gold);
+background: rgba(201,169,110,0.06);
+}
+.quiz-option.selected::before { transform: scaleY(1); }
+
+.option-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 18px;
+font-weight: 400;
+color: var(–text-dark);
+display: block;
+margin-bottom: 4px;
+}
+.option-sub {
+font-size: 11px;
+font-weight: 300;
+letter-spacing: 0.1em;
+color: var(–text-soft);
+}
+
+.quiz-nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 40px;
+}
+.btn-ghost {
+background: none;
+border: none;
+font-family: ‘Jost’, sans-serif;
+font-size: 11px;
+font-weight: 300;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–text-soft);
+cursor: pointer;
+padding: 12px 0;
+transition: color 0.3s;
+}
+.btn-ghost:hover { color: var(–text-dark); }
+
+/* ─── RESULT SCREEN ─── */
+#screen-result {
+background: var(–warm-white);
+align-items: center;
+justify-content: center;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.result-container {
+max-width: 600px;
+padding: 80px 40px;
+position: relative;
+z-index: 1;
+}
+
+.result-crystal {
+width: 80px;
+height: 80px;
+margin: 0 auto 36px;
+position: relative;
+}
+.crystal-svg {
+width: 100%;
+height: 100%;
+animation: crystalFloat 3s ease-in-out infinite;
+filter: drop-shadow(0 8px 24px rgba(201,169,110,0.3));
+}
+@keyframes crystalFloat { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-8px) rotate(3deg)} }
+
+.result-label {
+font-size: 10px;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 20px;
+}
+.result-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(32px, 6vw, 52px);
+font-weight: 300;
+color: var(–text-dark);
+line-height: 1.2;
+margin-bottom: 24px;
+}
+.result-desc {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 20px;
+font-style: italic;
+color: var(–text-mid);
+line-height: 1.7;
+margin-bottom: 16px;
+}
+.result-areas {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+justify-content: center;
+margin: 32px 0;
+}
+.area-tag {
+padding: 8px 20px;
+border: 1px solid var(–gold-light);
+font-size: 11px;
+font-weight: 300;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–text-mid);
+background: rgba(201,169,110,0.05);
+}
+
+/* ─── MAIN APP ─── */
+#screen-app {
+background: var(–cream);
+flex-direction: column;
+min-height: 100vh;
+}
+
+.app-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 24px 40px;
+border-bottom: 1px solid var(–mist);
+background: rgba(254,252,248,0.9);
+backdrop-filter: blur(12px);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+.header-brand {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-weight: 300;
+letter-spacing: 0.15em;
+color: var(–text-dark);
+}
+.header-streak {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 12px;
+font-weight: 300;
+color: var(–gold);
+letter-spacing: 0.1em;
+}
+.streak-fire { font-size: 16px; }
+
+.app-nav {
+display: flex;
+gap: 32px;
+}
+.nav-item {
+font-size: 11px;
+font-weight: 300;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–text-soft);
+cursor: pointer;
+padding: 4px 0;
+border-bottom: 1px solid transparent;
+transition: all 0.3s;
+}
+.nav-item.active, .nav-item:hover {
+color: var(–text-dark);
+border-bottom-color: var(–gold);
+}
+
+/* ─── APP TABS ─── */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ─── TODAY TAB ─── */
+.today-wrap {
+max-width: 800px;
+margin: 0 auto;
+padding: 48px 40px;
+}
+
+.today-greeting {
+margin-bottom: 48px;
+}
+.today-greeting .day-label {
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 12px;
+}
+.today-greeting h2 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(28px, 5vw, 44px);
+font-weight: 300;
+color: var(–text-dark);
+line-height: 1.3;
+margin-bottom: 8px;
+}
+.today-greeting p {
+font-size: 14px;
+font-weight: 300;
+color: var(–text-soft);
+letter-spacing: 0.05em;
+}
+
+.daily-crystal-card {
+background: linear-gradient(135deg, #FDF9F3, #F5EFE6);
+border: 1px solid var(–gold-light);
+padding: 36px;
+margin-bottom: 32px;
+position: relative;
+overflow: hidden;
+cursor: pointer;
+transition: transform 0.3s ease;
+}
+.daily-crystal-card:hover { transform: translateY(-2px); }
+.daily-crystal-card::after {
+content: ‘’;
+position: absolute;
+top: -40px;
+right: -40px;
+width: 120px;
+height: 120px;
+background: radial-gradient(circle, rgba(201,169,110,0.15), transparent 70%);
+border-radius: 50%;
+}
+
+.crystal-card-label {
+font-size: 10px;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 20px;
+}
+.crystal-card-inner {
+display: flex;
+align-items: center;
+gap: 28px;
+}
+.crystal-icon {
+font-size: 48px;
+animation: crystalFloat 4s ease-in-out infinite;
+flex-shrink: 0;
+}
+.crystal-info h3 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 26px;
+font-weight: 400;
+color: var(–text-dark);
+margin-bottom: 6px;
+}
+.crystal-info p {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 16px;
+font-style: italic;
+color: var(–text-mid);
+line-height: 1.5;
+}
+.crystal-flip-hint {
+margin-top: 16px;
+font-size: 10px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–text-soft);
+}
+
+/* Flip Card */
+.flip-card { perspective: 1000px; }
+.flip-card-inner {
+transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+transform-style: preserve-3d;
+position: relative;
+}
+.flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+backface-visibility: hidden;
+-webkit-backface-visibility: hidden;
+}
+.flip-card-back {
+position: absolute;
+inset: 0;
+transform: rotateY(180deg);
+background: linear-gradient(135deg, #F8F2EA, #EDE4D8);
+border: 1px solid var(–gold-light);
+padding: 36px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+.flip-card-back h3 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-weight: 400;
+color: var(–text-dark);
+margin-bottom: 12px;
+}
+.flip-card-back p {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 17px;
+font-style: italic;
+color: var(–text-mid);
+line-height: 1.7;
+}
+
+/* Journal Prompts */
+.section-title {
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–text-soft);
+margin-bottom: 20px;
+}
+
+.prompt-card {
+border: 1px solid var(–mist);
+background: var(–warm-white);
+margin-bottom: 16px;
+transition: border-color 0.3s;
+}
+.prompt-card:hover { border-color: var(–gold-light); }
+
+.prompt-header {
+padding: 24px 28px;
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+cursor: pointer;
+}
+.prompt-area {
+font-size: 9px;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 8px;
+}
+.prompt-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 20px;
+font-weight: 400;
+color: var(–text-dark);
+line-height: 1.4;
+flex: 1;
+}
+.prompt-expand {
+font-size: 18px;
+color: var(–text-soft);
+margin-left: 16px;
+transition: transform 0.3s;
+flex-shrink: 0;
+}
+.prompt-card.open .prompt-expand { transform: rotate(45deg); }
+
+.prompt-body {
+display: none;
+padding: 0 28px 24px;
+border-top: 1px solid var(–mist);
+}
+.prompt-card.open .prompt-body { display: block; }
+
+.journal-textarea {
+width: 100%;
+min-height: 140px;
+background: transparent;
+border: none;
+outline: none;
+resize: none;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 17px;
+font-style: italic;
+color: var(–text-dark);
+line-height: 1.8;
+padding: 20px 0 8px;
+color: var(–text-mid);
+}
+.journal-textarea::placeholder { color: var(–text-soft); opacity: 0.7; }
+
+.prompt-save {
+display: inline-block;
+padding: 10px 28px;
+border: 1px solid var(–gold-light);
+background: transparent;
+font-family: ‘Jost’, sans-serif;
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–gold);
+cursor: pointer;
+transition: all 0.3s;
+margin-top: 8px;
+}
+.prompt-save:hover { background: rgba(201,169,110,0.08); }
+.prompt-save.saved { color: var(–text-soft); border-color: var(–mist); }
+
+/* ─── MAP TAB ─── */
+.map-wrap {
+max-width: 900px;
+margin: 0 auto;
+padding: 48px 40px;
+}
+
+.map-header {
+text-align: center;
+margin-bottom: 56px;
+}
+.map-header h2 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(30px, 5vw, 48px);
+font-weight: 300;
+color: var(–text-dark);
+margin-bottom: 12px;
+}
+.map-header p {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 18px;
+font-style: italic;
+color: var(–text-mid);
+}
+
+.map-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px;
+}
+.map-grid .area-card:first-child {
+grid-column: 1 / -1;
+}
+
+.area-card {
+padding: 36px;
+border: 1px solid var(–mist);
+background: var(–warm-white);
+cursor: pointer;
+position: relative;
+overflow: hidden;
+transition: all 0.4s ease;
+}
+.area-card::before {
+content: ‘’;
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+height: 2px;
+background: linear-gradient(to right, var(–gold), var(–rose));
+transform: scaleX(0);
+transition: transform 0.4s ease;
+transform-origin: left;
+}
+.area-card:hover { border-color: var(–gold-light); background: linear-gradient(135deg, #FDF9F3, #FAF6EF); }
+.area-card:hover::before { transform: scaleX(1); }
+
+.area-card-icon { font-size: 32px; margin-bottom: 20px; }
+.area-card-label {
+font-size: 9px;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 8px;
+}
+.area-card h3 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 26px;
+font-weight: 300;
+color: var(–text-dark);
+margin-bottom: 12px;
+line-height: 1.2;
+}
+.area-card p {
+font-size: 13px;
+font-weight: 300;
+color: var(–text-mid);
+line-height: 1.7;
+margin-bottom: 20px;
+}
+.area-card-actions {
+display: flex;
+gap: 16px;
+flex-wrap: wrap;
+}
+.area-pill {
+padding: 6px 16px;
+border: 1px solid var(–mist);
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.15em;
+color: var(–text-soft);
+transition: all 0.3s;
+}
+.area-card:hover .area-pill { border-color: var(–gold-light); color: var(–text-mid); }
+
+/* ─── TRACKER TAB ─── */
+.tracker-wrap {
+max-width: 700px;
+margin: 0 auto;
+padding: 48px 40px;
+}
+
+.tracker-header {
+margin-bottom: 40px;
+}
+.tracker-header h2 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(28px, 5vw, 42px);
+font-weight: 300;
+color: var(–text-dark);
+margin-bottom: 8px;
+}
+.tracker-header p {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 17px;
+font-style: italic;
+color: var(–text-mid);
+}
+
+.tracker-section { margin-bottom: 40px; }
+
+.tracker-question {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-weight: 400;
+color: var(–text-dark);
+margin-bottom: 20px;
+line-height: 1.4;
+}
+
+.emotion-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 10px;
+margin-bottom: 16px;
+}
+.emotion-btn {
+padding: 16px 8px;
+border: 1px solid var(–mist);
+background: transparent;
+cursor: pointer;
+text-align: center;
+transition: all 0.3s;
+font-family: ‘Jost’, sans-serif;
+}
+.emotion-btn:hover, .emotion-btn.selected {
+border-color: var(–gold-light);
+background: rgba(201,169,110,0.06);
+}
+.emotion-emoji { font-size: 24px; display: block; margin-bottom: 6px; }
+.emotion-label { font-size: 10px; font-weight: 300; letter-spacing: 0.1em; color: var(–text-mid); }
+
+.tracker-input {
+width: 100%;
+background: var(–warm-white);
+border: 1px solid var(–mist);
+outline: none;
+padding: 18px 22px;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 17px;
+font-style: italic;
+color: var(–text-dark);
+line-height: 1.7;
+resize: none;
+min-height: 100px;
+transition: border-color 0.3s;
+}
+.tracker-input:focus { border-color: var(–gold-light); }
+.tracker-input::placeholder { color: var(–text-soft); opacity: 0.6; }
+
+/* Progress/Levels */
+.level-card {
+background: linear-gradient(135deg, #FDF9F3, #F5EFE6);
+border: 1px solid var(–gold-light);
+padding: 28px;
+margin-bottom: 32px;
+}
+.level-label {
+font-size: 10px;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 8px;
+}
+.level-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 28px;
+font-weight: 300;
+color: var(–text-dark);
+margin-bottom: 16px;
+}
+.level-bar {
+height: 3px;
+background: var(–mist);
+margin-bottom: 8px;
+overflow: hidden;
+}
+.level-fill {
+height: 100%;
+background: linear-gradient(to right, var(–gold), var(–rose));
+transition: width 1s ease;
+}
+.level-progress-text {
+font-size: 11px;
+font-weight: 300;
+color: var(–text-soft);
+letter-spacing: 0.1em;
+}
+
+/* ─── CRYSTALS TAB ─── */
+.crystals-wrap {
+max-width: 800px;
+margin: 0 auto;
+padding: 48px 40px;
+}
+.crystals-header {
+text-align: center;
+margin-bottom: 48px;
+}
+.crystals-header h2 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(28px, 5vw, 44px);
+font-weight: 300;
+color: var(–text-dark);
+margin-bottom: 8px;
+}
+.crystals-header p {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 17px;
+font-style: italic;
+color: var(–text-mid);
+}
+.crystals-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+gap: 16px;
+}
+.crystal-item {
+border: 1px solid var(–mist);
+padding: 24px 16px;
+text-align: center;
+cursor: pointer;
+transition: all 0.3s;
+background: var(–warm-white);
+position: relative;
+overflow: hidden;
+}
+.crystal-item.locked { opacity: 0.4; cursor: default; }
+.crystal-item.locked::after {
+content: ‘🔒’;
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%,-50%);
+font-size: 20px;
+}
+.crystal-item:not(.locked):hover {
+border-color: var(–gold-light);
+transform: translateY(-3px);
+box-shadow: 0 8px 24px rgba(201,169,110,0.12);
+}
+.crystal-item-icon { font-size: 36px; display: block; margin-bottom: 12px; }
+.crystal-item-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 15px;
+font-weight: 400;
+color: var(–text-dark);
+display: block;
+margin-bottom: 4px;
+}
+.crystal-item-day {
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.1em;
+color: var(–text-soft);
+}
+
+/* ─── EVIDENCE TAB ─── */
+.evidence-wrap {
+max-width: 800px;
+margin: 0 auto;
+padding: 48px 40px;
+}
+.evidence-header {
+margin-bottom: 40px;
+}
+.evidence-header h2 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(28px, 5vw, 44px);
+font-weight: 300;
+color: var(–text-dark);
+margin-bottom: 8px;
+}
+.evidence-header p {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 17px;
+font-style: italic;
+color: var(–text-mid);
+}
+
+.evidence-add-btn {
+width: 100%;
+padding: 28px;
+border: 1px dashed var(–gold-light);
+background: transparent;
+cursor: pointer;
+margin-bottom: 32px;
+text-align: center;
+transition: all 0.3s;
+font-family: ‘Jost’, sans-serif;
+}
+.evidence-add-btn:hover { background: rgba(201,169,110,0.04); }
+.evidence-add-btn span {
+display: block;
+font-size: 11px;
+font-weight: 300;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–gold);
+}
+
+.evidence-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+gap: 16px;
+}
+.evidence-card {
+border: 1px solid var(–mist);
+padding: 24px;
+background: var(–warm-white);
+transition: all 0.3s;
+cursor: pointer;
+}
+.evidence-card:hover { border-color: var(–gold-light); }
+.evidence-card-icon { font-size: 24px; margin-bottom: 12px; }
+.evidence-card-date {
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.2em;
+color: var(–gold);
+margin-bottom: 8px;
+}
+.evidence-card-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 16px;
+font-weight: 400;
+color: var(–text-dark);
+line-height: 1.5;
+}
+
+/* Evidence Modal */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(44,36,32,0.4);
+backdrop-filter: blur(8px);
+z-index: 1000;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+background: var(–warm-white);
+width: 100%;
+max-width: 500px;
+padding: 48px;
+position: relative;
+animation: modalIn 0.4s ease;
+}
+@keyframes modalIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.modal-close {
+position: absolute;
+top: 24px;
+right: 24px;
+background: none;
+border: none;
+font-size: 18px;
+color: var(–text-soft);
+cursor: pointer;
+}
+.modal-label {
+font-size: 10px;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 16px;
+}
+.modal-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 28px;
+font-weight: 300;
+color: var(–text-dark);
+margin-bottom: 28px;
+}
+.modal-input {
+width: 100%;
+background: transparent;
+border: none;
+border-bottom: 1px solid var(–mist);
+outline: none;
+padding: 12px 0;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 18px;
+color: var(–text-dark);
+margin-bottom: 24px;
+}
+.modal-input::placeholder { color: var(–text-soft); }
+.modal-textarea {
+width: 100%;
+background: transparent;
+border: none;
+border-bottom: 1px solid var(–mist);
+outline: none;
+padding: 12px 0;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 17px;
+font-style: italic;
+color: var(–text-dark);
+resize: none;
+min-height: 100px;
+margin-bottom: 32px;
+}
+.modal-textarea::placeholder { color: var(–text-soft); }
+
+/* ─── QUOTE BAR ─── */
+.quote-bar {
+border-top: 1px solid var(–mist);
+padding: 24px 40px;
+text-align: center;
+background: var(–warm-white);
+}
+.quote-bar-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 16px;
+font-style: italic;
+color: var(–text-mid);
+}
+.quote-bar-author {
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–text-soft);
+margin-top: 8px;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+animation: fadeUp 0.6s ease forwards;
+}
+
+/* ─── SPIRAL VISUALIZATION ─── */
+.spiral-container {
+display: flex;
+justify-content: center;
+margin: 32px 0;
+}
+.spiral-svg {
+width: 120px;
+height: 120px;
+opacity: 0.5;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+.app-header { padding: 16px 20px; }
+.app-nav { gap: 16px; }
+.nav-item { font-size: 10px; }
+.today-wrap, .map-wrap, .tracker-wrap, .crystals-wrap, .evidence-wrap { padding: 32px 20px; }
+.map-grid { grid-template-columns: 1fr; }
+.map-grid .area-card:first-child { grid-column: 1; }
+.emotion-grid { grid-template-columns: repeat(2, 1fr); }
+.quiz-container { padding: 40px 24px; }
+.landing-inner { padding: 40px 24px; }
+}
+
+/* ─── TOAST ─── */
+.toast {
+position: fixed;
+bottom: 40px;
+left: 50%;
+transform: translateX(-50%) translateY(20px);
+background: var(–text-dark);
+color: var(–warm-white);
+padding: 14px 28px;
+font-size: 12px;
+font-weight: 300;
+letter-spacing: 0.15em;
+opacity: 0;
+transition: all 0.4s ease;
+pointer-events: none;
+white-space: nowrap;
+z-index: 9998;
+}
+.toast.show {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
+}
+
+/* ─── AUTH MODAL ─── */
+#auth-modal {
+position: fixed;
+inset: 0;
+background: rgba(44,36,32,0.5);
+backdrop-filter: blur(12px);
+z-index: 10000;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+#auth-modal.hidden { display: none; }
+.auth-box {
+background: var(–warm-white);
+width: 100%;
+max-width: 440px;
+padding: 52px 48px;
+position: relative;
+animation: modalIn 0.4s ease;
+}
+.auth-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 28px;
+font-weight: 300;
+letter-spacing: 0.15em;
+color: var(–text-dark);
+margin-bottom: 6px;
+text-align: center;
+}
+.auth-tagline {
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–gold);
+text-align: center;
+margin-bottom: 40px;
+}
+.auth-tabs {
+display: flex;
+border-bottom: 1px solid var(–mist);
+margin-bottom: 32px;
+}
+.auth-tab {
+flex: 1;
+padding: 10px;
+text-align: center;
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–text-soft);
+cursor: pointer;
+border-bottom: 1px solid transparent;
+margin-bottom: -1px;
+transition: all 0.3s;
+}
+.auth-tab.active { color: var(–text-dark); border-bottom-color: var(–gold); }
+.auth-field { margin-bottom: 20px; }
+.auth-field label {
+display: block;
+font-size: 9px;
+font-weight: 300;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–text-soft);
+margin-bottom: 8px;
+}
+.auth-field input {
+width: 100%;
+background: transparent;
+border: none;
+border-bottom: 1px solid var(–mist);
+outline: none;
+padding: 10px 0;
+font-family: ‘Jost’, sans-serif;
+font-size: 15px;
+font-weight: 300;
+color: var(–text-dark);
+transition: border-color 0.3s;
+}
+.auth-field input:focus { border-bottom-color: var(–gold); }
+.auth-error {
+font-size: 11px;
+color: #b5714a;
+margin-bottom: 16px;
+min-height: 16px;
+letter-spacing: 0.05em;
+}
+.auth-btn {
+width: 100%;
+padding: 16px;
+background: transparent;
+border: 1px solid var(–gold);
+font-family: ‘Jost’, sans-serif;
+font-size: 11px;
+font-weight: 300;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–text-dark);
+cursor: pointer;
+transition: all 0.3s;
+margin-top: 8px;
+}
+.auth-btn:hover { background: rgba(201,169,110,0.08); }
+.auth-btn:disabled { opacity: 0.5; cursor: default; }
+.header-logout {
+background: none;
+border: none;
+font-family: ‘Jost’, sans-serif;
+font-size: 10px;
+font-weight: 300;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–text-soft);
+cursor: pointer;
+padding: 4px 0;
+transition: color 0.3s;
+}
+.header-logout:hover { color: var(–text-dark); }
+&lt;/style&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- ─── AUTH MODAL ─── --&gt;
+
+&lt;div id=&quot;auth-modal&quot; class=&quot;hidden&quot;&gt;
+  &lt;div class=&quot;auth-box&quot;&gt;
+    &lt;p class=&quot;auth-logo&quot;&gt;Noelity&lt;/p&gt;
+    &lt;p class=&quot;auth-tagline&quot;&gt;Create your new reality&lt;/p&gt;
+    &lt;div class=&quot;auth-tabs&quot;&gt;
+      &lt;div class=&quot;auth-tab active&quot; id=&quot;tab-login&quot; onclick=&quot;switchAuthTab('login')&quot;&gt;Sign In&lt;/div&gt;
+      &lt;div class=&quot;auth-tab&quot; id=&quot;tab-signup&quot; onclick=&quot;switchAuthTab('signup')&quot;&gt;Create Account&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;auth-error&quot; id=&quot;authError&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;auth-field&quot;&gt;
+      &lt;label&gt;Email&lt;/label&gt;
+      &lt;input type=&quot;email&quot; id=&quot;authEmail&quot; placeholder=&quot;your@email.com&quot; autocomplete=&quot;email&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;auth-field&quot;&gt;
+      &lt;label&gt;Password&lt;/label&gt;
+      &lt;input type=&quot;password&quot; id=&quot;authPassword&quot; placeholder=&quot;••••••••&quot; autocomplete=&quot;current-password&quot;&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;auth-btn&quot; id=&quot;authSubmitBtn&quot; onclick=&quot;handleAuthSubmit()&quot;&gt;Enter Your World&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ─── LANDING SCREEN ─── --&gt;
+
+&lt;div id=&quot;screen-landing&quot; class=&quot;screen active&quot;&gt;
+  &lt;div class=&quot;orb1 landing-orb&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;orb2 landing-orb&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;orb3 landing-orb&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;landing-inner&quot;&gt;
+    &lt;h1 class=&quot;brand-word&quot;&gt;Noelity&lt;/h1&gt;
+    &lt;span class=&quot;brand-dash&quot;&gt;Create your new reality&lt;/span&gt;
+    &lt;p class=&quot;landing-subtitle&quot;&gt;From deepest pain&lt;br&gt;to greatest gift&lt;/p&gt;
+    &lt;p class=&quot;landing-micro&quot;&gt;Identity · Transformation · Clarity&lt;/p&gt;
+    &lt;button class=&quot;btn-primary&quot; onclick=&quot;startQuiz()&quot;&gt;Begin Your Journey&lt;/button&gt;
+    &lt;p class=&quot;landing-quote&quot;&gt;&quot;The only journey is the one within.&quot; - Rainer Maria Rilke&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;scroll-hint&quot;&gt;
+    &lt;div class=&quot;scroll-line&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ─── QUIZ SCREEN ─── --&gt;
+
+&lt;div id=&quot;screen-quiz&quot; class=&quot;screen&quot;&gt;
+  &lt;div class=&quot;quiz-bg-orb&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;quiz-container&quot;&gt;
+    &lt;div class=&quot;quiz-progress&quot;&gt;
+      &lt;div class=&quot;quiz-progress-bar&quot;&gt;
+        &lt;div class=&quot;quiz-progress-fill&quot; id=&quot;progressFill&quot; style=&quot;transform: scaleX(0.1)&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;span class=&quot;quiz-step-label&quot; id=&quot;stepLabel&quot;&gt;1 of 7&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;quiz-question&quot; id=&quot;quizQuestion&quot;&gt;
+      &lt;!-- Injected by JS --&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;quiz-nav&quot;&gt;
+      &lt;button class=&quot;btn-ghost&quot; id=&quot;quizBack&quot; onclick=&quot;quizBack()&quot; style=&quot;visibility:hidden&quot;&gt;← Back&lt;/button&gt;
+      &lt;button class=&quot;btn-primary&quot; id=&quot;quizNext&quot; onclick=&quot;quizNext()&quot;&gt;Continue →&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ─── RESULT SCREEN ─── --&gt;
+
+&lt;div id=&quot;screen-result&quot; class=&quot;screen&quot;&gt;
+  &lt;div class=&quot;orb1 landing-orb&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;orb2 landing-orb&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;result-container&quot;&gt;
+    &lt;div class=&quot;result-crystal&quot;&gt;
+      &lt;svg class=&quot;crystal-svg&quot; viewBox=&quot;0 0 80 80&quot; fill=&quot;none&quot;&gt;
+        &lt;polygon points=&quot;40,5 68,25 68,55 40,75 12,55 12,25&quot; fill=&quot;none&quot; stroke=&quot;#C9A96E&quot; stroke-width=&quot;1.5&quot; opacity=&quot;0.6&quot;/&gt;
+        &lt;polygon points=&quot;40,15 58,30 58,50 40,65 22,50 22,30&quot; fill=&quot;rgba(201,169,110,0.1)&quot; stroke=&quot;#C9A96E&quot; stroke-width=&quot;1&quot;/&gt;
+        &lt;polygon points=&quot;40,25 50,35 50,45 40,55 30,45 30,35&quot; fill=&quot;rgba(212,181,168,0.2)&quot;/&gt;
+        &lt;line x1=&quot;40&quot; y1=&quot;5&quot; x2=&quot;40&quot; y2=&quot;75&quot; stroke=&quot;#C9A96E&quot; stroke-width=&quot;0.5&quot; opacity=&quot;0.4&quot;/&gt;
+        &lt;line x1=&quot;12&quot; y1=&quot;25&quot; x2=&quot;68&quot; y2=&quot;55&quot; stroke=&quot;#C9A96E&quot; stroke-width=&quot;0.5&quot; opacity=&quot;0.4&quot;/&gt;
+        &lt;line x1=&quot;68&quot; y1=&quot;25&quot; x2=&quot;12&quot; y2=&quot;55&quot; stroke=&quot;#C9A96E&quot; stroke-width=&quot;0.5&quot; opacity=&quot;0.4&quot;/&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;result-label&quot;&gt;Your Noelity Profile&lt;/p&gt;
+    &lt;h2 class=&quot;result-title&quot; id=&quot;resultTitle&quot;&gt;The Awakening Soul&lt;/h2&gt;
+    &lt;p class=&quot;result-desc&quot; id=&quot;resultDesc&quot;&gt;You are at the threshold of your most profound transformation. Deep within, you already know who you are becoming.&lt;/p&gt;
+    &lt;div class=&quot;result-areas&quot; id=&quot;resultAreas&quot;&gt;&lt;/div&gt;
+    &lt;p style=&quot;font-size:13px;font-weight:300;color:var(--text-soft);margin-bottom:36px;letter-spacing:0.05em;&quot;&gt;&quot;What you seek is seeking you.&quot; - Rumi&lt;/p&gt;
+    &lt;button class=&quot;btn-primary&quot; onclick=&quot;enterApp()&quot;&gt;Enter Your World →&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ─── MAIN APP ─── --&gt;
+
+&lt;div id=&quot;screen-app&quot; class=&quot;screen&quot;&gt;
+  &lt;header class=&quot;app-header&quot;&gt;
+    &lt;span class=&quot;header-brand&quot;&gt;Noelity&lt;/span&gt;
+    &lt;nav class=&quot;app-nav&quot;&gt;
+      &lt;span class=&quot;nav-item active&quot; onclick=&quot;switchTab('today', this)&quot;&gt;Today&lt;/span&gt;
+      &lt;span class=&quot;nav-item&quot; onclick=&quot;switchTab('map', this)&quot;&gt;Map&lt;/span&gt;
+      &lt;span class=&quot;nav-item&quot; onclick=&quot;switchTab('tracker', this)&quot;&gt;Shadow&lt;/span&gt;
+      &lt;span class=&quot;nav-item&quot; onclick=&quot;switchTab('crystals', this)&quot;&gt;Crystals&lt;/span&gt;
+      &lt;span class=&quot;nav-item&quot; onclick=&quot;switchTab('evidence', this)&quot;&gt;Evidence&lt;/span&gt;
+    &lt;/nav&gt;
+    &lt;div style=&quot;display:flex;align-items:center;gap:20px;&quot;&gt;
+      &lt;div class=&quot;header-streak&quot;&gt;
+        &lt;span class=&quot;streak-fire&quot;&gt;🔥&lt;/span&gt;
+        &lt;span id=&quot;streakCount&quot;&gt;7 days&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;button class=&quot;header-logout&quot; onclick=&quot;handleLogout()&quot;&gt;Sign out&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;!-- TODAY TAB --&gt;
+
+  &lt;div id=&quot;tab-today&quot; class=&quot;tab-content active&quot;&gt;
+    &lt;div class=&quot;today-wrap&quot;&gt;
+      &lt;div class=&quot;today-greeting&quot;&gt;
+        &lt;p class=&quot;day-label&quot; id=&quot;todayDate&quot;&gt;&lt;/p&gt;
+        &lt;h2&gt;Good morning, &lt;br&gt;beautiful soul.&lt;/h2&gt;
+        &lt;p&gt;Your transformation continues. Every entry is an act of self-love.&lt;/p&gt;
+      &lt;/div&gt;
+
+```
+  &lt;div class=&quot;level-card&quot;&gt;
+    &lt;p class=&quot;level-label&quot;&gt;Identity Level&lt;/p&gt;
+    &lt;p class=&quot;level-name&quot;&gt;Awakening Soul ✦ Level 3&lt;/p&gt;
+    &lt;div class=&quot;level-bar&quot;&gt;&lt;div class=&quot;level-fill&quot; style=&quot;width: 62%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;p class=&quot;level-progress-text&quot;&gt;620 / 1000 XP · Next: The Conscious Creator&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Crystal Card --&gt;
+  &lt;p class=&quot;section-title&quot; style=&quot;margin-bottom:16px&quot;&gt;Today's Crystal&lt;/p&gt;
+  &lt;div class=&quot;flip-card&quot; id=&quot;crystalFlip&quot; onclick=&quot;flipCrystal()&quot;&gt;
+    &lt;div class=&quot;flip-card-inner&quot;&gt;
+      &lt;div class=&quot;flip-card-front daily-crystal-card&quot;&gt;
+        &lt;p class=&quot;crystal-card-label&quot;&gt;Crystal of the Day - Tap to Reveal&lt;/p&gt;
+        &lt;div class=&quot;crystal-card-inner&quot;&gt;
+          &lt;span class=&quot;crystal-icon&quot;&gt;💎&lt;/span&gt;
+          &lt;div class=&quot;crystal-info&quot;&gt;
+            &lt;h3&gt;Rose Quartz&lt;/h3&gt;
+            &lt;p&gt;The stone of unconditional love and infinite peace. Today, its energy is yours.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;crystal-flip-hint&quot;&gt;Tap to discover its message →&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;flip-card-back&quot;&gt;
+        &lt;h3&gt;Today's Medicine: Rose Quartz&lt;/h3&gt;
+        &lt;p&gt;&quot;Where you resist receiving love, there lies your greatest healing. Today, open every door you have quietly kept shut. You deserve to be loved as deeply as you love others.&quot;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Journal Prompts --&gt;
+  &lt;p class=&quot;section-title&quot; style=&quot;margin-top:40px&quot;&gt;Today's Journal Prompts&lt;/p&gt;
+
+  &lt;div class=&quot;prompt-card&quot; onclick=&quot;togglePrompt(this)&quot;&gt;
+    &lt;div class=&quot;prompt-header&quot;&gt;
+      &lt;div&gt;
+        &lt;p class=&quot;prompt-area&quot;&gt;Noelity - Step into your next Identity&lt;/p&gt;
+        &lt;p class=&quot;prompt-text&quot;&gt;Who were you today - the old version or the new one?&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span class=&quot;prompt-expand&quot;&gt;+&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;prompt-body&quot;&gt;
+      &lt;textarea class=&quot;journal-textarea&quot; placeholder=&quot;Describe a moment today when you reacted automatically. What thought, emotion, or habit showed up? Was that your old self or your new self speaking?&quot;&gt;&lt;/textarea&gt;
+      &lt;button class=&quot;prompt-save&quot; onclick=&quot;saveEntry(event, this)&quot;&gt;Save entry&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;prompt-card&quot; onclick=&quot;togglePrompt(this)&quot;&gt;
+    &lt;div class=&quot;prompt-header&quot;&gt;
+      &lt;div&gt;
+        &lt;p class=&quot;prompt-area&quot;&gt;Noelity - Your Inner Economy&lt;/p&gt;
+        &lt;p class=&quot;prompt-text&quot;&gt;What story about money did you carry today?&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span class=&quot;prompt-expand&quot;&gt;+&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;prompt-body&quot;&gt;
+      &lt;textarea class=&quot;journal-textarea&quot; placeholder=&quot;Trace it back. Where did this belief come from? Is it truly yours, or did someone else's fear become your reality?&quot;&gt;&lt;/textarea&gt;
+      &lt;button class=&quot;prompt-save&quot; onclick=&quot;saveEntry(event, this)&quot;&gt;Save entry&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;prompt-card&quot; onclick=&quot;togglePrompt(this)&quot;&gt;
+    &lt;div class=&quot;prompt-header&quot;&gt;
+      &lt;div&gt;
+        &lt;p class=&quot;prompt-area&quot;&gt;Noelity - Find more Clarity&lt;/p&gt;
+        &lt;p class=&quot;prompt-text&quot;&gt;What would you do if you already were the person you want to become?&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span class=&quot;prompt-expand&quot;&gt;+&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;prompt-body&quot;&gt;
+      &lt;textarea class=&quot;journal-textarea&quot; placeholder=&quot;Don't think about how. Describe the feeling, the action, the choice. Then ask: what stops me from doing exactly that today?&quot;&gt;&lt;/textarea&gt;
+      &lt;button class=&quot;prompt-save&quot; onclick=&quot;saveEntry(event, this)&quot;&gt;Save entry&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;prompt-card&quot; onclick=&quot;togglePrompt(this)&quot;&gt;
+    &lt;div class=&quot;prompt-header&quot;&gt;
+      &lt;div&gt;
+        &lt;p class=&quot;prompt-area&quot;&gt;Noelity - Expand your Nervous System Capacity&lt;/p&gt;
+        &lt;p class=&quot;prompt-text&quot;&gt;Where did your body hold tension today?&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span class=&quot;prompt-expand&quot;&gt;+&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;prompt-body&quot;&gt;
+      &lt;textarea class=&quot;journal-textarea&quot; placeholder=&quot;Your nervous system knows before your mind does. Where did you feel constricted, rushed, or numb? What was your body trying to tell you?&quot;&gt;&lt;/textarea&gt;
+      &lt;button class=&quot;prompt-save&quot; onclick=&quot;saveEntry(event, this)&quot;&gt;Save entry&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+&lt;div class=&quot;quote-bar&quot;&gt;
+  &lt;p class=&quot;quote-bar-text&quot;&gt;&quot;The environment that you perceive around you is not the determinant of where you are going - it's the reflection of where you have been.&quot;&lt;/p&gt;
+  &lt;p class=&quot;quote-bar-author&quot;&gt;- Dr. Joe Dispenza&lt;/p&gt;
+&lt;/div&gt;
+```
+
+  &lt;/div&gt;
+
+  &lt;!-- MAP TAB --&gt;
+
+  &lt;div id=&quot;tab-map&quot; class=&quot;tab-content&quot;&gt;
+    &lt;div class=&quot;map-wrap&quot;&gt;
+      &lt;div class=&quot;map-header&quot;&gt;
+        &lt;h2&gt;Your Transformation Map&lt;/h2&gt;
+        &lt;p&gt;Five territories. One journey. Your entire life, reimagined.&lt;/p&gt;
+      &lt;/div&gt;
+
+```
+  &lt;div class=&quot;map-grid&quot;&gt;
+    &lt;div class=&quot;area-card&quot; onclick=&quot;showToast('Opening: Create your new Reality...')&quot;&gt;
+      &lt;div class=&quot;area-card-icon&quot;&gt;✦&lt;/div&gt;
+      &lt;p class=&quot;area-card-label&quot;&gt;Noelity&lt;/p&gt;
+      &lt;h3&gt;Create your new Reality&lt;/h3&gt;
+      &lt;p&gt;The foundation of everything. Your personality - how you think, feel, and act - creates your personal reality. Here, you begin the conscious redesign.&lt;/p&gt;
+      &lt;div class=&quot;area-card-actions&quot;&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Journal Prompts&lt;/span&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Identity Map&lt;/span&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Daily Practices&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;area-card&quot; onclick=&quot;showToast('Opening: Step into your next Identity...')&quot;&gt;
+      &lt;div class=&quot;area-card-icon&quot;&gt;◈&lt;/div&gt;
+      &lt;p class=&quot;area-card-label&quot;&gt;Noelity&lt;/p&gt;
+      &lt;h3&gt;Step into your next Identity&lt;/h3&gt;
+      &lt;p&gt;Who are you underneath the programming? Strip away what others expect and discover the self that has been waiting quietly all along.&lt;/p&gt;
+      &lt;div class=&quot;area-card-actions&quot;&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Shadow Work&lt;/span&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Vision Mapping&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;area-card&quot; onclick=&quot;showToast('Opening: Your Inner Economy...')&quot;&gt;
+      &lt;div class=&quot;area-card-icon&quot;&gt;◇&lt;/div&gt;
+      &lt;p class=&quot;area-card-label&quot;&gt;Noelity&lt;/p&gt;
+      &lt;h3&gt;Your Inner Economy&lt;/h3&gt;
+      &lt;p&gt;Money is never really about money. It is a mirror of your deepest beliefs about worthiness, safety, and what you allow yourself to receive.&lt;/p&gt;
+      &lt;div class=&quot;area-card-actions&quot;&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Money Beliefs&lt;/span&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Worth Work&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;area-card&quot; onclick=&quot;showToast('Opening: Find more Clarity...')&quot;&gt;
+      &lt;div class=&quot;area-card-icon&quot;&gt;○&lt;/div&gt;
+      &lt;p class=&quot;area-card-label&quot;&gt;Noelity&lt;/p&gt;
+      &lt;h3&gt;Find more Clarity&lt;/h3&gt;
+      &lt;p&gt;Beneath the noise of daily life, your inner compass has never stopped pointing. Learn to hear it, trust it, and follow it without hesitation.&lt;/p&gt;
+      &lt;div class=&quot;area-card-actions&quot;&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Presence Work&lt;/span&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Purpose Prompts&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;area-card&quot; onclick=&quot;showToast('Opening: Expand your Nervous System Capacity...')&quot;&gt;
+      &lt;div class=&quot;area-card-icon&quot;&gt;∿&lt;/div&gt;
+      &lt;p class=&quot;area-card-label&quot;&gt;Noelity&lt;/p&gt;
+      &lt;h3&gt;Expand your Nervous System Capacity&lt;/h3&gt;
+      &lt;p&gt;You cannot build a new life from a dysregulated body. Your capacity to receive, to act, to sustain joy - it all begins in your nervous system.&lt;/p&gt;
+      &lt;div class=&quot;area-card-actions&quot;&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Somatic Work&lt;/span&gt;
+        &lt;span class=&quot;area-pill&quot;&gt;Energy Tracking&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;quote-bar&quot;&gt;
+  &lt;p class=&quot;quote-bar-text&quot;&gt;&quot;Your life is the sum of your routines. Every small act is a vote for the person you are becoming.&quot;&lt;/p&gt;
+  &lt;p class=&quot;quote-bar-author&quot;&gt;- Noelity&lt;/p&gt;
+&lt;/div&gt;
+```
+
+  &lt;/div&gt;
+
+  &lt;!-- SHADOW / OLD SELF TRACKER TAB --&gt;
+
+  &lt;div id=&quot;tab-tracker&quot; class=&quot;tab-content&quot;&gt;
+    &lt;div class=&quot;tracker-wrap&quot;&gt;
+      &lt;div class=&quot;tracker-header&quot;&gt;
+        &lt;p style=&quot;font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:12px&quot;&gt;Old Self Tracker&lt;/p&gt;
+        &lt;h2&gt;Today's Shadow Work&lt;/h2&gt;
+        &lt;p&gt;The old self is not your enemy. It is the part of you that learned to survive. Today, you meet it with compassion.&lt;/p&gt;
+      &lt;/div&gt;
+
+```
+  &lt;div class=&quot;tracker-section&quot;&gt;
+    &lt;p class=&quot;tracker-question&quot;&gt;Which emotion visited you most today?&lt;/p&gt;
+    &lt;div class=&quot;emotion-grid&quot;&gt;
+      &lt;button class=&quot;emotion-btn&quot; onclick=&quot;selectEmotion(this)&quot;&gt;
+        &lt;span class=&quot;emotion-emoji&quot;&gt;😔&lt;/span&gt;
+        &lt;span class=&quot;emotion-label&quot;&gt;Sadness&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;emotion-btn&quot; onclick=&quot;selectEmotion(this)&quot;&gt;
+        &lt;span class=&quot;emotion-emoji&quot;&gt;😤&lt;/span&gt;
+        &lt;span class=&quot;emotion-label&quot;&gt;Anger&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;emotion-btn&quot; onclick=&quot;selectEmotion(this)&quot;&gt;
+        &lt;span class=&quot;emotion-emoji&quot;&gt;😰&lt;/span&gt;
+        &lt;span class=&quot;emotion-label&quot;&gt;Fear&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;emotion-btn&quot; onclick=&quot;selectEmotion(this)&quot;&gt;
+        &lt;span class=&quot;emotion-emoji&quot;&gt;😶&lt;/span&gt;
+        &lt;span class=&quot;emotion-label&quot;&gt;Numbness&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;emotion-btn&quot; onclick=&quot;selectEmotion(this)&quot;&gt;
+        &lt;span class=&quot;emotion-emoji&quot;&gt;🥺&lt;/span&gt;
+        &lt;span class=&quot;emotion-label&quot;&gt;Shame&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;emotion-btn&quot; onclick=&quot;selectEmotion(this)&quot;&gt;
+        &lt;span class=&quot;emotion-emoji&quot;&gt;😟&lt;/span&gt;
+        &lt;span class=&quot;emotion-label&quot;&gt;Anxiety&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;emotion-btn&quot; onclick=&quot;selectEmotion(this)&quot;&gt;
+        &lt;span class=&quot;emotion-emoji&quot;&gt;🌿&lt;/span&gt;
+        &lt;span class=&quot;emotion-label&quot;&gt;Peace&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;emotion-btn&quot; onclick=&quot;selectEmotion(this)&quot;&gt;
+        &lt;span class=&quot;emotion-emoji&quot;&gt;✨&lt;/span&gt;
+        &lt;span class=&quot;emotion-label&quot;&gt;Joy&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tracker-section&quot;&gt;
+    &lt;p class=&quot;tracker-question&quot;&gt;Which old story did you catch yourself believing today?&lt;/p&gt;
+    &lt;textarea class=&quot;tracker-input&quot; placeholder=&quot;e.g. 'I'm not good enough to...' or 'Things like that don't happen for me...'&quot;&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tracker-section&quot;&gt;
+    &lt;p class=&quot;tracker-question&quot;&gt;Where did you act from fear or lack - rather than trust and abundance?&lt;/p&gt;
+    &lt;textarea class=&quot;tracker-input&quot; placeholder=&quot;A decision, a silence, a moment you held yourself back. Describe it without judgment.&quot;&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tracker-section&quot;&gt;
+    &lt;p class=&quot;tracker-question&quot;&gt;What would your highest self have done instead?&lt;/p&gt;
+    &lt;textarea class=&quot;tracker-input&quot; placeholder=&quot;Not from guilt - but from vision. How does she move through this situation?&quot;&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+
+  &lt;button class=&quot;btn-primary&quot; onclick=&quot;saveShadowWork()&quot; style=&quot;margin-top:8px&quot;&gt;Save Today's Shadow Work&lt;/button&gt;
+
+&lt;/div&gt;
+&lt;div class=&quot;quote-bar&quot;&gt;
+  &lt;p class=&quot;quote-bar-text&quot;&gt;&quot;Until you make the unconscious conscious, it will direct your life and you will call it fate.&quot;&lt;/p&gt;
+  &lt;p class=&quot;quote-bar-author&quot;&gt;- C.G. Jung&lt;/p&gt;
+&lt;/div&gt;
+```
+
+  &lt;/div&gt;
+
+  &lt;!-- CRYSTALS TAB --&gt;
+
+  &lt;div id=&quot;tab-crystals&quot; class=&quot;tab-content&quot;&gt;
+    &lt;div class=&quot;crystals-wrap&quot;&gt;
+      &lt;div class=&quot;crystals-header&quot;&gt;
+        &lt;p style=&quot;font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:12px&quot;&gt;Your Collection&lt;/p&gt;
+        &lt;h2&gt;Crystal Library&lt;/h2&gt;
+        &lt;p&gt;Each crystal carries the frequency of a day you showed up. This is your proof.&lt;/p&gt;
+      &lt;/div&gt;
+
+```
+  &lt;div class=&quot;crystals-grid&quot;&gt;
+    &lt;div class=&quot;crystal-item&quot; onclick=&quot;showToast('Rose Quartz: Unconditional love. Open your heart.')&quot;&gt;
+      &lt;span class=&quot;crystal-item-icon&quot;&gt;💗&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-name&quot;&gt;Rose Quartz&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-day&quot;&gt;Day 1&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;crystal-item&quot; onclick=&quot;showToast('Amethyst: Clarity and spiritual wisdom.')&quot;&gt;
+      &lt;span class=&quot;crystal-item-icon&quot;&gt;💜&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-name&quot;&gt;Amethyst&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-day&quot;&gt;Day 2&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;crystal-item&quot; onclick=&quot;showToast('Citrine: Abundance and inner radiance.')&quot;&gt;
+      &lt;span class=&quot;crystal-item-icon&quot;&gt;💛&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-name&quot;&gt;Citrine&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-day&quot;&gt;Day 3&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;crystal-item&quot; onclick=&quot;showToast('Clear Quartz: Amplification. You are clear.')&quot;&gt;
+      &lt;span class=&quot;crystal-item-icon&quot;&gt;🔷&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-name&quot;&gt;Clear Quartz&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-day&quot;&gt;Day 4&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;crystal-item&quot; onclick=&quot;showToast('Lapis Lazuli: Inner truth and deep knowing.')&quot;&gt;
+      &lt;span class=&quot;crystal-item-icon&quot;&gt;💙&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-name&quot;&gt;Lapis Lazuli&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-day&quot;&gt;Day 5&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;crystal-item&quot; onclick=&quot;showToast('Obsidian: Protection. You release what no longer serves.')&quot;&gt;
+      &lt;span class=&quot;crystal-item-icon&quot;&gt;🖤&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-name&quot;&gt;Obsidian&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-day&quot;&gt;Day 6&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;crystal-item&quot; onclick=&quot;showToast('Moonstone: Intuition and new beginnings.')&quot;&gt;
+      &lt;span class=&quot;crystal-item-icon&quot;&gt;🤍&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-name&quot;&gt;Moonstone&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-day&quot;&gt;Day 7&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;crystal-item locked&quot;&gt;
+      &lt;span class=&quot;crystal-item-icon&quot;&gt;💎&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-name&quot;&gt;Aquamarine&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-day&quot;&gt;Day 8&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;crystal-item locked&quot;&gt;
+      &lt;span class=&quot;crystal-item-icon&quot;&gt;💚&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-name&quot;&gt;Malachite&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-day&quot;&gt;Day 9&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;crystal-item locked&quot;&gt;
+      &lt;span class=&quot;crystal-item-icon&quot;&gt;🟤&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-name&quot;&gt;Tiger's Eye&lt;/span&gt;
+      &lt;span class=&quot;crystal-item-day&quot;&gt;Day 10&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;quote-bar&quot;&gt;
+  &lt;p class=&quot;quote-bar-text&quot;&gt;&quot;What you do today decides who you become tomorrow.&quot;&lt;/p&gt;
+  &lt;p class=&quot;quote-bar-author&quot;&gt;- Noelity&lt;/p&gt;
+&lt;/div&gt;
+```
+
+  &lt;/div&gt;
+
+  &lt;!-- EVIDENCE TAB --&gt;
+
+  &lt;div id=&quot;tab-evidence&quot; class=&quot;tab-content&quot;&gt;
+    &lt;div class=&quot;evidence-wrap&quot;&gt;
+      &lt;div class=&quot;evidence-header&quot;&gt;
+        &lt;p style=&quot;font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:12px&quot;&gt;Evidence Journal&lt;/p&gt;
+        &lt;h2&gt;Your Proof of Change&lt;/h2&gt;
+        &lt;p&gt;Train your brain to notice transformation. Every entry rewires you toward what is already working.&lt;/p&gt;
+      &lt;/div&gt;
+
+```
+  &lt;button class=&quot;evidence-add-btn&quot; onclick=&quot;openEvidenceModal()&quot;&gt;
+    &lt;span&gt;+ Add New Evidence&lt;/span&gt;
+    &lt;span style=&quot;margin-top:4px;color:var(--text-soft);font-size:11px;letter-spacing:0.1em;text-transform:none;font-weight:300&quot;&gt;A manifestation, a shift, a moment you recognized your new self&lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;div class=&quot;evidence-grid&quot; id=&quot;evidenceGrid&quot;&gt;
+    &lt;div class=&quot;evidence-card&quot;&gt;
+      &lt;div class=&quot;evidence-card-icon&quot;&gt;✨&lt;/div&gt;
+      &lt;p class=&quot;evidence-card-date&quot;&gt;April 28, 2026&lt;/p&gt;
+      &lt;p class=&quot;evidence-card-text&quot;&gt;I caught myself about to say yes out of fear - and I said no instead. That's new.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;evidence-card&quot;&gt;
+      &lt;div class=&quot;evidence-card-icon&quot;&gt;💫&lt;/div&gt;
+      &lt;p class=&quot;evidence-card-date&quot;&gt;April 26, 2026&lt;/p&gt;
+      &lt;p class=&quot;evidence-card-text&quot;&gt;The opportunity I journaled about in February actually arrived. Exactly as I described it.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;evidence-card&quot;&gt;
+      &lt;div class=&quot;evidence-card-icon&quot;&gt;🌱&lt;/div&gt;
+      &lt;p class=&quot;evidence-card-date&quot;&gt;April 22, 2026&lt;/p&gt;
+      &lt;p class=&quot;evidence-card-text&quot;&gt;Someone told me I seem different - lighter. I didn't have to explain. I just smiled.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;evidence-card&quot;&gt;
+      &lt;div class=&quot;evidence-card-icon&quot;&gt;💛&lt;/div&gt;
+      &lt;p class=&quot;evidence-card-date&quot;&gt;April 18, 2026&lt;/p&gt;
+      &lt;p class=&quot;evidence-card-text&quot;&gt;Received unexpected money. Stayed calm. Didn't spiral. That's the new me.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;quote-bar&quot;&gt;
+  &lt;p class=&quot;quote-bar-text&quot;&gt;&quot;Your imagination is your preview of life's coming attractions.&quot;&lt;/p&gt;
+  &lt;p class=&quot;quote-bar-author&quot;&gt;- Albert Einstein&lt;/p&gt;
+&lt;/div&gt;
+```
+
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Evidence Modal --&gt;
+
+&lt;div class=&quot;modal-overlay&quot; id=&quot;evidenceModal&quot;&gt;
+  &lt;div class=&quot;modal-box&quot;&gt;
+    &lt;button class=&quot;modal-close&quot; onclick=&quot;closeEvidenceModal()&quot;&gt;✕&lt;/button&gt;
+    &lt;p class=&quot;modal-label&quot;&gt;Evidence Journal - New Entry&lt;/p&gt;
+    &lt;h3 class=&quot;modal-title&quot;&gt;What shifted today?&lt;/h3&gt;
+    &lt;input class=&quot;modal-input&quot; id=&quot;evidenceTitle&quot; placeholder=&quot;Give this moment a name...&quot;&gt;
+    &lt;textarea class=&quot;modal-textarea&quot; id=&quot;evidenceText&quot; placeholder=&quot;Describe the evidence. A manifestation, a new reaction, a boundary honored, a synchronicity. Write it in full...&quot;&gt;&lt;/textarea&gt;
+    &lt;button class=&quot;btn-primary&quot; onclick=&quot;addEvidence()&quot;&gt;Add to my Evidence ✦&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Toast --&gt;
+
+&lt;div class=&quot;toast&quot; id=&quot;toast&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+// ─── SUPABASE CONFIG ───
+const SUPABASE_URL = 'https://msjlrwbsojurijkeyfwy.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_z_z8yCrqtgaeRH-VKjMYFQ_Qb2r7_m3';
+
+// ─── SUPABASE REST CLIENT (no CDN required) ───
+// Thin wrapper around the Supabase REST + Auth HTTP API
+const sb = (() =&gt; {
+  let _accessToken = null;
+  let _refreshToken = null;
+  let _authListeners = [];
+
+  function _headers(extra = {}) {
+    const h = {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': `Bearer ${_accessToken || SUPABASE_ANON_KEY}`,
+      ...extra
+    };
+    return h;
+  }
+
+  function _setSession(session) {
+    if (session) {
+      _accessToken = session.access_token;
+      _refreshToken = session.refresh_token;
+      try { localStorage.setItem('noelity_session', JSON.stringify(session)); } catch(e) {}
+    } else {
+      _accessToken = null;
+      _refreshToken = null;
+      try { localStorage.removeItem('noelity_session'); } catch(e) {}
+    }
+  }
+
+  function _notifyListeners(event, session) {
+    _authListeners.forEach(cb =&gt; { try { cb(event, session); } catch(e) {} });
+  }
+
+  // Auth
+  const auth = {
+    onAuthStateChange(cb) {
+      _authListeners.push(cb);
+    },
+
+    async getSession() {
+      try {
+        const raw = localStorage.getItem('noelity_session');
+        if (!raw) return { data: { session: null } };
+        const session = JSON.parse(raw);
+        // Verify token is still valid with a lightweight call
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+          headers: _headers({ 'Authorization': `Bearer ${session.access_token}` })
+        });
+        if (res.ok) {
+          _accessToken = session.access_token;
+          _refreshToken = session.refresh_token;
+          const user = await res.json();
+          return { data: { session: { ...session, user } } };
+        } else {
+          // Try refresh
+          return await auth._refresh(session.refresh_token);
+        }
+      } catch(e) {
+        console.error('[Noelity] getSession error:', e);
+        return { data: { session: null } };
+      }
+    },
+
+    async _refresh(refreshToken) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+          body: JSON.stringify({ refresh_token: refreshToken })
+        });
+        if (!res.ok) { _setSession(null); return { data: { session: null } }; }
+        const session = await res.json();
+        _setSession(session);
+        const user = { id: session.user?.id, email: session.user?.email };
+        _notifyListeners('SIGNED_IN', { ...session, user });
+        return { data: { session: { ...session, user } } };
+      } catch(e) {
+        console.error('[Noelity] refresh error:', e);
+        return { data: { session: null } };
+      }
+    },
+
+    async signInWithPassword({ email, password }) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) return { error: { message: data.error_description || data.msg || 'Sign in failed.' } };
+        _setSession(data);
+        const user = { id: data.user?.id, email: data.user?.email };
+        _notifyListeners('SIGNED_IN', { ...data, user });
+        return { data: { session: { ...data, user } }, error: null };
+      } catch(e) {
+        console.error('[Noelity] signIn error:', e);
+        return { error: { message: 'Network error. Please try again.' } };
+      }
+    },
+
+    async signUp({ email, password }) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) return { error: { message: data.error_description || data.msg || 'Sign up failed.' } };
+        if (data.access_token) {
+          _setSession(data);
+          const user = { id: data.user?.id, email: data.user?.email };
+          _notifyListeners('SIGNED_IN', { ...data, user });
+        }
+        return { data, error: null };
+      } catch(e) {
+        console.error('[Noelity] signUp error:', e);
+        return { error: { message: 'Network error. Please try again.' } };
+      }
+    },
+
+    async signOut() {
+      try {
+        await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+          method: 'POST', headers: _headers()
+        });
+      } catch(e) { console.error('[Noelity] signOut error:', e); }
+      _setSession(null);
+      _notifyListeners('SIGNED_OUT', null);
+    }
+  };
+
+  // Database (PostgREST)
+  function from(table) {
+    let _url = `${SUPABASE_URL}/rest/v1/${table}`;
+    let _filters = [];
+    let _selectCols = '*';
+    let _orderClause = null;
+    let _limitVal = null;
+
+    const chain = {
+      select(cols) { _selectCols = cols || '*'; return chain; },
+      eq(col, val) { _filters.push(`${col}=eq.${encodeURIComponent(val)}`); return chain; },
+      order(col, opts = {}) {
+        _orderClause = `${col}.${opts.ascending === false ? 'desc' : opts.ascending ? 'asc' : 'desc'}`;
+        return chain;
+      },
+      limit(n) { _limitVal = n; return chain; },
+
+      async single() {
+        const params = new URLSearchParams();
+        params.set('select', _selectCols);
+        _filters.forEach(f =&gt; { const [k,v] = f.split('='); params.append(k,v.replace(/^eq\./,'')); });
+        // Rebuild properly
+        let qs = `select=${encodeURIComponent(_selectCols)}`;
+        _filters.forEach(f =&gt; { qs += '&amp;' + f; });
+        qs += '&amp;limit=1';
+        try {
+          const res = await fetch(`${_url}?${qs}`, { headers: _headers({ 'Accept': 'application/json' }) });
+          if (!res.ok) { const e = await res.json(); return { data: null, error: e }; }
+          const arr = await res.json();
+          return { data: arr[0] || null, error: arr.length === 0 ? { message: 'No rows' } : null };
+        } catch(e) { console.error('[Noelity] db.single error:', e); return { data: null, error: e }; }
+      },
+
+      then: undefined // make it thenable for await
+    };
+
+    // Make chain awaitable - resolves with the full result set
+    chain[Symbol.for('await')] = true;
+
+    async function execute() {
+      let qs = `select=${encodeURIComponent(_selectCols)}`;
+      _filters.forEach(f =&gt; { qs += '&amp;' + f; });
+      if (_orderClause) qs += `&amp;order=${_orderClause}`;
+      if (_limitVal) qs += `&amp;limit=${_limitVal}`;
+      try {
+        const res = await fetch(`${_url}?${qs}`, { headers: _headers({ 'Accept': 'application/json' }) });
+        if (!res.ok) { const e = await res.json(); return { data: null, error: e }; }
+        const data = await res.json();
+        return { data, error: null };
+      } catch(e) { console.error('[Noelity] db.select error:', e); return { data: null, error: e }; }
+    }
+
+    // Make select chain awaitable by adding .then
+    chain.then = function(resolve, reject) { return execute().then(resolve, reject); };
+
+    chain.insert = async function(payload) {
+      try {
+        const res = await fetch(_url, {
+          method: 'POST',
+          headers: _headers({ 'Prefer': 'return=minimal' }),
+          body: JSON.stringify(Array.isArray(payload) ? payload : [payload])
+        });
+        if (!res.ok) { const e = await res.json().catch(()=&gt;{}); console.error('[Noelity] insert error:', e); return { error: e }; }
+        return { error: null };
+      } catch(e) { console.error('[Noelity] insert error:', e); return { error: e }; }
+    };
+
+    chain.update = async function(payload) {
+      let qs = '';
+      _filters.forEach((f, i) =&gt; { qs += (i === 0 ? '?' : '&amp;') + f; });
+      try {
+        const res = await fetch(_url + qs, {
+          method: 'PATCH',
+          headers: _headers({ 'Prefer': 'return=minimal' }),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) { const e = await res.json().catch(()=&gt;{}); return { error: e }; }
+        return { error: null };
+      } catch(e) { console.error('[Noelity] update error:', e); return { error: e }; }
+    };
+
+    return chain;
+  }
+
+  return { auth, from };
+})();
+
+// ─── AUTH STATE ───
+let currentUser = null;
+let authMode = 'login';
+
+async function initAuth() {
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (session?.user) {
+      currentUser = session.user;
+      console.log('[Noelity] Session restored for:', currentUser.email);
+      onAuthSuccess();
+    } else {
+      console.log('[Noelity] No session found, showing auth modal.');
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+  } catch(e) {
+    console.error('[Noelity] initAuth error:', e);
+    document.getElementById('auth-modal').classList.remove('hidden');
+  }
+
+  sb.auth.onAuthStateChange((event, session) =&gt; {
+    console.log('[Noelity] Auth state change:', event);
+    if (event === 'SIGNED_IN' &amp;&amp; session?.user) {
+      currentUser = session.user;
+      document.getElementById('auth-modal').classList.add('hidden');
+      onAuthSuccess();
+    }
+    if (event === 'SIGNED_OUT') {
+      currentUser = null;
+      document.getElementById('auth-modal').classList.remove('hidden');
+      switchScreen('screen-landing');
+    }
+  });
+}
+
+function onAuthSuccess() {
+  console.log('[Noelity] Auth success, loading data...');
+  loadDailyProgress();
+  loadCrystals();
+  loadEvidenceEntries();
+}
+
+// ─── AUTH UI ───
+function switchAuthTab(mode) {
+  authMode = mode;
+  document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+  document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+  document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Enter Your World' : 'Begin Your Journey';
+  document.getElementById('authError').textContent = '';
+}
+
+async function handleAuthSubmit() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const btn = document.getElementById('authSubmitBtn');
+  const errEl = document.getElementById('authError');
+
+  if (!email || !password) { errEl.textContent = 'Please enter your email and password.'; return; }
+
+  btn.disabled = true;
+  btn.textContent = '...';
+  errEl.textContent = '';
+  errEl.style.color = '#b5714a';
+
+  let result;
+  if (authMode === 'login') {
+    result = await sb.auth.signInWithPassword({ email, password });
+  } else {
+    result = await sb.auth.signUp({ email, password });
+  }
+
+  btn.disabled = false;
+  btn.textContent = authMode === 'login' ? 'Enter Your World' : 'Begin Your Journey';
+
+  if (result.error) {
+    console.error('[Noelity] Auth error:', result.error);
+    errEl.textContent = result.error.message;
+  } else if (authMode === 'signup' &amp;&amp; !result.data?.access_token) {
+    errEl.style.color = '#8a9e6e';
+    errEl.textContent = 'Check your email to confirm your account.';
+  }
+}
+
+async function handleLogout() {
+  await sb.auth.signOut();
+}
+
+// ─── DAILY PROGRESS &amp; STREAK ───
+async function loadDailyProgress() {
+  if (!currentUser) return;
+  try {
+    const { data, error } = await sb
+      .from('daily_progress')
+      .select('date,xp')
+      .eq('user_id', currentUser.id)
+      .order('date', { ascending: false })
+      .limit(60);
+
+    if (error) { console.error('[Noelity] loadDailyProgress error:', error); return; }
+
+    const dates = (data || []).map(r =&gt; r.date);
+    let streak = 0;
+    const check = new Date();
+    check.setHours(0,0,0,0);
+    for (let i = 0; i &lt; 60; i++) {
+      const d = check.toISOString().split('T')[0];
+      if (dates.includes(d)) { streak++; check.setDate(check.getDate() - 1); }
+      else break;
+    }
+    document.getElementById('streakCount').textContent = streak + (streak === 1 ? ' day' : ' days');
+
+    const totalXp = (data || []).reduce((sum, r) =&gt; sum + (r.xp || 0), 0);
+    const level = Math.floor(totalXp / 1000) + 1;
+    const xpInLevel = totalXp % 1000;
+    const levelNames = ['Awakening Soul','Conscious Creator','Identity Shifter','Reality Architect','Higher Self'];
+    const lName = levelNames[Math.min(level - 1, levelNames.length - 1)];
+    const nextName = levelNames[Math.min(level, levelNames.length - 1)] || 'Master';
+    document.querySelector('.level-name').textContent = lName + ' \u2726 Level ' + level;
+    document.querySelector('.level-fill').style.width = (xpInLevel / 10) + '%';
+    document.querySelector('.level-progress-text').textContent = xpInLevel + ' / 1000 XP \u00b7 Next: ' + nextName;
+  } catch(e) {
+    console.error('[Noelity] loadDailyProgress exception:', e);
+  }
+}
+
+async function recordDailyProgress(xpAmount) {
+  if (!currentUser) return;
+  const today = new Date().toISOString().split('T')[0];
+  try {
+    const { data: existing } = await sb
+      .from('daily_progress')
+      .select('id,xp')
+      .eq('user_id', currentUser.id)
+      .eq('date', today)
+      .single();
+
+    if (existing?.id) {
+      await sb.from('daily_progress').update({ xp: (existing.xp || 0) + xpAmount }).eq('id', existing.id);
+    } else {
+      await sb.from('daily_progress').insert({ user_id: currentUser.id, date: today, xp: xpAmount });
+    }
+    loadDailyProgress();
+  } catch(e) {
+    console.error('[Noelity] recordDailyProgress error:', e);
+  }
+}
+
+// ─── JOURNAL ENTRIES ───
+async function saveJournalEntry(prompt, content, area) {
+  if (!currentUser || !content.trim()) return false;
+  try {
+    const { error } = await sb.from('journal_entries').insert({
+      user_id: currentUser.id,
+      prompt,
+      content,
+      area,
+      created_at: new Date().toISOString()
+    });
+    if (error) { console.error('[Noelity] saveJournalEntry error:', error); return false; }
+    await recordDailyProgress(20);
+    return true;
+  } catch(e) {
+    console.error('[Noelity] saveJournalEntry exception:', e);
+    return false;
+  }
+}
+
+// ─── QUIZ RESULTS ───
+async function saveQuizResult(answers, profileTitle, profileDesc, areas) {
+  if (!currentUser) return;
+  try {
+    await sb.from('quiz_results').insert({
+      user_id: currentUser.id,
+      answers: JSON.stringify(answers),
+      profile_title: profileTitle,
+      profile_desc: profileDesc,
+      focus_areas: JSON.stringify(areas),
+      created_at: new Date().toISOString()
+    });
+  } catch(e) {
+    console.error('[Noelity] saveQuizResult error:', e);
+  }
+}
+
+// ─── CRYSTALS ───
+const CRYSTALS = [
+  { day: 1, name: 'Rose Quartz',   icon: '\uD83D\uDC97', message: 'Unconditional love. Open your heart.' },
+  { day: 2, name: 'Amethyst',      icon: '\uD83D\uDC9C', message: 'Clarity and spiritual wisdom.' },
+  { day: 3, name: 'Citrine',       icon: '\uD83D\uDC9B', message: 'Abundance and inner radiance.' },
+  { day: 4, name: 'Clear Quartz',  icon: '\uD83D\uDD37', message: 'Amplification. You are clear.' },
+  { day: 5, name: 'Lapis Lazuli',  icon: '\uD83D\uDC99', message: 'Inner truth and deep knowing.' },
+  { day: 6, name: 'Obsidian',      icon: '\uD83D\uDDA4', message: 'Protection. You release what no longer serves.' },
+  { day: 7, name: 'Moonstone',     icon: '\uD83E\uDD0D', message: 'Intuition and new beginnings.' },
+  { day: 8, name: 'Aquamarine',    icon: '\uD83D\uDC8E', message: 'Courage and clear communication.' },
+  { day: 9, name: 'Malachite',     icon: '\uD83D\uDC9A', message: 'Transformation and heart healing.' },
+  { day:10, name: &quot;Tiger's Eye&quot;,   icon: '\uD83D\uDFE4', message: 'Confidence and grounded action.' }
+];
+
+async function loadCrystals() {
+  if (!currentUser) return;
+  try {
+    const { data } = await sb
+      .from('crystal_collection')
+      .select('crystal_name')
+      .eq('user_id', currentUser.id);
+
+    const unlocked = new Set((data || []).map(r =&gt; r.crystal_name));
+
+    const grid = document.querySelector('.crystals-grid');
+    if (grid) {
+      grid.innerHTML = CRYSTALS.map(c =&gt; {
+        const isUnlocked = unlocked.has(c.name);
+        const onclick = isUnlocked ? `showToast('${c.name}: ${c.message}')` : '';
+        return `&lt;div class=&quot;crystal-item ${isUnlocked ? '' : 'locked'}&quot; ${onclick ? `onclick=&quot;${onclick}&quot;` : ''}&gt;
+          &lt;span class=&quot;crystal-item-icon&quot;&gt;${c.icon}&lt;/span&gt;
+          &lt;span class=&quot;crystal-item-name&quot;&gt;${c.name}&lt;/span&gt;
+          &lt;span class=&quot;crystal-item-day&quot;&gt;Day ${c.day}&lt;/span&gt;
+        &lt;/div&gt;`;
+      }).join('');
+    }
+
+    // Determine today's crystal by total days active
+    const { data: progress } = await sb
+      .from('daily_progress')
+      .select('date')
+      .eq('user_id', currentUser.id);
+    const dayCount = (progress || []).length;
+    const todayCrystal = CRYSTALS[dayCount % CRYSTALS.length];
+
+    document.querySelector('.crystal-info h3').textContent = todayCrystal.name;
+    document.querySelector('.flip-card-back h3').textContent = &quot;Today's Medicine: &quot; + todayCrystal.name;
+
+    // Unlock today's crystal
+    if (!unlocked.has(todayCrystal.name)) {
+      await sb.from('crystal_collection').insert({
+        user_id: currentUser.id,
+        crystal_name: todayCrystal.name,
+        crystal_icon: todayCrystal.icon,
+        unlocked_on: new Date().toISOString().split('T')[0]
+      });
+    }
+  } catch(e) {
+    console.error('[Noelity] loadCrystals error:', e);
+  }
+}
+
+// ─── EVIDENCE JOURNAL ───
+async function loadEvidenceEntries() {
+  if (!currentUser) return;
+  try {
+    const { data, error } = await sb
+      .from('evidence_journal')
+      .select('*')
+      .eq('user_id', currentUser.id)
+      .order('created_at', { ascending: false })
+      .limit(20);
+
+    if (error || !data || data.length === 0) return;
+
+    const icons = ['\u2728','\uD83D\uDCAB','\uD83C\uDF31','\uD83D\uDC9B','\uD83C\uDF38','\u2B50','\uD83E\uDD8B','\uD83D\uDC8E'];
+    const grid = document.getElementById('evidenceGrid');
+    grid.innerHTML = data.map((entry, i) =&gt; {
+      const icon = icons[i % icons.length];
+      const date = new Date(entry.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      return `&lt;div class=&quot;evidence-card&quot;&gt;
+        &lt;div class=&quot;evidence-card-icon&quot;&gt;${icon}&lt;/div&gt;
+        &lt;p class=&quot;evidence-card-date&quot;&gt;${date}&lt;/p&gt;
+        &lt;p class=&quot;evidence-card-text&quot;&gt;${entry.content}&lt;/p&gt;
+      &lt;/div&gt;`;
+    }).join('');
+  } catch(e) {
+    console.error('[Noelity] loadEvidenceEntries error:', e);
+  }
+}
+
+async function saveEvidenceEntry(title, content) {
+  if (!currentUser || !content.trim()) return false;
+  try {
+    const { error } = await sb.from('evidence_journal').insert({
+      user_id: currentUser.id,
+      title: title || 'Untitled',
+      content,
+      created_at: new Date().toISOString()
+    });
+    if (error) { console.error('[Noelity] saveEvidenceEntry error:', error); return false; }
+    await recordDailyProgress(30);
+    await loadEvidenceEntries();
+    return true;
+  } catch(e) {
+    console.error('[Noelity] saveEvidenceEntry exception:', e);
+    return false;
+  }
+}
+
+// ─── SHADOW WORK ───
+async function saveShadowWorkEntry() {
+  if (!currentUser) return false;
+  try {
+    const emotion = document.querySelector('.emotion-btn.selected .emotion-label')?.textContent || '';
+    const inputs = document.querySelectorAll('.tracker-input');
+    const payload = {
+      emotion,
+      oldStory: inputs[0]?.value || '',
+      fearAction: inputs[1]?.value || '',
+      higherSelf: inputs[2]?.value || ''
+    };
+    const { error } = await sb.from('journal_entries').insert({
+      user_id: currentUser.id,
+      prompt: 'Shadow Work',
+      content: JSON.stringify(payload),
+      area: 'shadow',
+      created_at: new Date().toISOString()
+    });
+    if (error) { console.error('[Noelity] saveShadowWork error:', error); return false; }
+    await recordDailyProgress(40);
+    return true;
+  } catch(e) {
+    console.error('[Noelity] saveShadowWork exception:', e);
+    return false;
+  }
+}
+
+// ─── QUIZ DATA ───
+const questions = [
+  {
+    label: &quot;The First Question&quot;,
+    q: &quot;When you imagine the life you truly want - what feels most out of reach?&quot;,
+    options: [
+      { text: &quot;Who I am&quot;, sub: &quot;My sense of self, purpose, and identity&quot;, value: &quot;identity&quot; },
+      { text: &quot;What I have&quot;, sub: &quot;Abundance, money, material security&quot;, value: &quot;money&quot; },
+      { text: &quot;How I feel&quot;, sub: &quot;Peace, joy, emotional freedom&quot;, value: &quot;nervous&quot; },
+      { text: &quot;Who I love&quot;, sub: &quot;Deep connection, healthy relationships&quot;, value: &quot;relationships&quot; }
+    ]
+  },
+  {
+    label: &quot;Diving Deeper&quot;,
+    q: &quot;When life gets hard, your first instinct is\u2026&quot;,
+    options: [
+      { text: &quot;Analyze and find a solution&quot;, sub: &quot;You trust your mind to navigate it&quot;, value: &quot;rational&quot; },
+      { text: &quot;Feel it fully, then release&quot;, sub: &quot;You trust your body and emotions&quot;, value: &quot;spiritual&quot; },
+      { text: &quot;Distract yourself&quot;, sub: &quot;Netflix, phone, food, busyness&quot;, value: &quot;avoidant&quot; },
+      { text: &quot;Push harder&quot;, sub: &quot;Work, control, achieve your way through&quot;, value: &quot;driven&quot; }
+    ]
+  },
+  {
+    label: &quot;Your Origin Story&quot;,
+    q: &quot;If you're honest with yourself - your biggest inner block is\u2026&quot;,
+    options: [
+      { text: &quot;I don't feel worthy&quot;, sub: &quot;Deep down, I question if I deserve what I want&quot;, value: &quot;worthiness&quot; },
+      { text: &quot;I don't trust myself&quot;, sub: &quot;I second-guess my choices and my knowing&quot;, value: &quot;trust&quot; },
+      { text: &quot;I fear what others think&quot;, sub: &quot;Other people's opinions shape my decisions&quot;, value: &quot;external&quot; },
+      { text: &quot;I sabotage my own success&quot;, sub: &quot;Things go well, then I pull back&quot;, value: &quot;sabotage&quot; }
+    ]
+  },
+  {
+    label: &quot;Your Relationship with Change&quot;,
+    q: &quot;When you think about becoming a completely different person in 12 months - you feel\u2026&quot;,
+    options: [
+      { text: &quot;Deeply excited&quot;, sub: &quot;I can feel it. I'm ready.&quot;, value: &quot;ready&quot; },
+      { text: &quot;Hopeful but scared&quot;, sub: &quot;I want it, but I'm afraid to trust it&quot;, value: &quot;cautious&quot; },
+      { text: &quot;Skeptical&quot;, sub: &quot;I've tried before. I need to see proof.&quot;, value: &quot;skeptical&quot; },
+      { text: &quot;Overwhelmed&quot;, sub: &quot;I don't know where to begin&quot;, value: &quot;overwhelmed&quot; }
+    ]
+  },
+  {
+    label: &quot;The Mirror Question&quot;,
+    q: &quot;Your closest relationships right now are\u2026&quot;,
+    options: [
+      { text: &quot;Nourishing and expansive&quot;, sub: &quot;They pull out my best self&quot;, value: &quot;healthy&quot; },
+      { text: &quot;Comfortable but stagnant&quot;, sub: &quot;Safe, but not growing&quot;, value: &quot;stagnant&quot; },
+      { text: &quot;Draining or one-sided&quot;, sub: &quot;I give more than I receive&quot;, value: &quot;draining&quot; },
+      { text: &quot;Distant or nonexistent&quot;, sub: &quot;I've been pulling away from people&quot;, value: &quot;isolated&quot; }
+    ]
+  },
+  {
+    label: &quot;Your Body Speaks&quot;,
+    q: &quot;Your energy levels, on most days, are\u2026&quot;,
+    options: [
+      { text: &quot;Consistently high&quot;, sub: &quot;I feel alive and capable&quot;, value: &quot;high&quot; },
+      { text: &quot;Up and down&quot;, sub: &quot;Some days great, others depleted&quot;, value: &quot;variable&quot; },
+      { text: &quot;Chronically low&quot;, sub: &quot;I'm running on empty most of the time&quot;, value: &quot;low&quot; },
+      { text: &quot;Numb or flat&quot;, sub: &quot;I don't feel much - highs or lows&quot;, value: &quot;flat&quot; }
+    ]
+  },
+  {
+    label: &quot;The Final Question&quot;,
+    q: &quot;In one word - the feeling you most want your life to carry is\u2026&quot;,
+    options: [
+      { text: &quot;Freedom&quot;, sub: &quot;To live exactly as I choose&quot;, value: &quot;freedom&quot; },
+      { text: &quot;Love&quot;, sub: &quot;To give and receive it completely&quot;, value: &quot;love&quot; },
+      { text: &quot;Abundance&quot;, sub: &quot;To overflow in every dimension&quot;, value: &quot;abundance&quot; },
+      { text: &quot;Peace&quot;, sub: &quot;To rest fully in who I am&quot;, value: &quot;peace&quot; }
+    ]
+  }
+];
+
+let currentQ = 0;
+let answers = [];
+let selectedOption = null;
+
+function startQuiz() {
+  switchScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const container = document.getElementById('quizQuestion');
+  container.classList.remove('entering');
+  container.classList.add('leaving');
+
+  setTimeout(() =&gt; {
+    const pct = (currentQ + 1) / questions.length;
+    document.getElementById('progressFill').style.transform = `scaleX(${pct})`;
+    document.getElementById('stepLabel').textContent = `${currentQ + 1} of ${questions.length}`;
+    document.getElementById('quizBack').style.visibility = currentQ &gt; 0 ? 'visible' : 'hidden';
+
+    container.innerHTML = `
+      &lt;p class=&quot;quiz-label&quot;&gt;${q.label}&lt;/p&gt;
+      &lt;p class=&quot;quiz-q&quot;&gt;${q.q}&lt;/p&gt;
+      &lt;div class=&quot;quiz-options&quot;&gt;
+        ${q.options.map(o =&gt; `
+          &lt;button class=&quot;quiz-option&quot; onclick=&quot;selectOption(this, '${o.value}')&quot;&gt;
+            &lt;span class=&quot;option-text&quot;&gt;${o.text}&lt;/span&gt;
+            &lt;span class=&quot;option-sub&quot;&gt;${o.sub}&lt;/span&gt;
+          &lt;/button&gt;
+        `).join('')}
+      &lt;/div&gt;
+    `;
+
+    container.classList.remove('leaving');
+    container.classList.add('entering');
+    selectedOption = null;
+
+    setTimeout(() =&gt; {
+      container.classList.remove('entering');
+      container.style.opacity = '1';
+      container.style.transform = 'translateY(0)';
+    }, 50);
+  }, 300);
+}
+
+function selectOption(el, value) {
+  document.querySelectorAll('.quiz-option').forEach(o =&gt; o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedOption = value;
+}
+
+function quizNext() {
+  if (!selectedOption) { showToast('Choose an answer to continue'); return; }
+  answers.push(selectedOption);
+  if (currentQ &lt; questions.length - 1) { currentQ++; renderQuestion(); }
+  else showResult();
+}
+
+function quizBack() {
+  if (currentQ &gt; 0) { answers.pop(); currentQ--; renderQuestion(); }
+}
+
+function showResult() {
+  const hasSpiritual    = answers.includes('spiritual');
+  const hasMoney        = answers.includes('money') || answers.includes('abundance');
+  const hasIdentity     = answers.includes('identity') || answers.includes('freedom');
+  const hasRelationships= answers.includes('relationships') || answers.includes('love');
+  const hasNervous      = answers.includes('nervous') || answers.includes('low') || answers.includes('flat');
+
+  let title, desc, areas;
+  if (hasSpiritual) {
+    title = &quot;The Awakening Soul&quot;;
+    desc  = &quot;You are crossing the threshold between who you were and who you have always been. Your intuition is your greatest tool. Learn to trust it completely.&quot;;
+  } else if (hasMoney) {
+    title = &quot;The Abundant Creator&quot;;
+    desc  = &quot;Beneath your financial patterns lies a story about worthiness. When you rewrite that story, abundance will stop feeling like luck and start feeling like your natural state.&quot;;
+  } else if (hasIdentity) {
+    title = &quot;The Identity Shifter&quot;;
+    desc  = &quot;You stand at the edge of the most exciting reinvention of your life. The old version of you served its purpose. Now, it is time to let her go with love.&quot;;
+  } else {
+    title = &quot;The Conscious Transformer&quot;;
+    desc  = &quot;You are done with surface changes. Something deeper is calling you. A complete restructuring of how you think, feel, and show up in the world.&quot;;
+  }
+
+  areas = [
+    hasIdentity      ? &quot;Identity Work&quot;         : null,
+    hasMoney         ? &quot;Inner Economy&quot;          : null,
+    hasRelationships ? &quot;Relationship Patterns&quot;  : null,
+    hasNervous       ? &quot;Nervous System&quot;         : null,
+    &quot;Daily Journaling&quot;, &quot;Clarity Work&quot;
+  ].filter(Boolean);
+
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultDesc').textContent  = desc;
+  document.getElementById('resultAreas').innerHTML   = areas.map(a =&gt; `&lt;span class=&quot;area-tag&quot;&gt;${a}&lt;/span&gt;`).join('');
+
+  saveQuizResult(answers, title, desc, areas);
+  switchScreen('screen-result');
+}
+
+function enterApp() {
+  const now = new Date();
+  document.getElementById('todayDate').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  switchScreen('screen-app');
+}
+
+// ─── SCREEN MANAGEMENT ───
+function switchScreen(id) {
+  document.querySelectorAll('.screen').forEach(s =&gt; { s.classList.remove('active'); s.style.display = 'none'; });
+  const target = document.getElementById(id);
+  target.style.display = 'flex';
+  requestAnimationFrame(() =&gt; target.classList.add('active'));
+}
+
+// ─── TAB SWITCHING ───
+function switchTab(tabId, navEl) {
+  document.querySelectorAll('.tab-content').forEach(t =&gt; t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n =&gt; n.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  navEl.classList.add('active');
+}
+
+// ─── PROMPT TOGGLE ───
+function togglePrompt(card) {
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.prompt-card.open').forEach(c =&gt; c.classList.remove('open'));
+  if (!isOpen) card.classList.add('open');
+}
+
+// ─── SAVE ENTRY ───
+async function saveEntry(e, btn) {
+  e.stopPropagation();
+  const card     = btn.closest('.prompt-card');
+  const textarea = card.querySelector('.journal-textarea');
+  const prompt   = card.querySelector('.prompt-text')?.textContent || '';
+  const area     = card.querySelector('.prompt-area')?.textContent || '';
+  const content  = textarea.value.trim();
+  if (!content) { showToast('Write something first'); return; }
+
+  btn.textContent = '...';
+  btn.disabled = true;
+  const ok = await saveJournalEntry(prompt, content, area);
+  if (ok) {
+    btn.textContent = '\u2713 Saved';
+    btn.classList.add('saved');
+    showToast('+20 XP \u00b7 Entry saved');
+    setTimeout(() =&gt; { btn.textContent = 'Save entry'; btn.classList.remove('saved'); btn.disabled = false; }, 3000);
+  } else {
+    btn.textContent = 'Save entry';
+    btn.disabled = false;
+    showToast('Could not save. Try again.');
+  }
+}
+
+// ─── CRYSTAL FLIP ───
+function flipCrystal() {
+  document.getElementById('crystalFlip').classList.toggle('flipped');
+}
+
+// ─── EMOTION SELECT ───
+function selectEmotion(btn) {
+  document.querySelectorAll('.emotion-btn').forEach(b =&gt; b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+// ─── SHADOW WORK SAVE ───
+async function saveShadowWork() {
+  const ok = await saveShadowWorkEntry();
+  showToast(ok ? '+40 XP \u00b7 Shadow Work complete \u2726' : 'Could not save. Try again.');
+}
+
+// ─── EVIDENCE MODAL ───
+function openEvidenceModal()  { document.getElementById('evidenceModal').classList.add('open'); }
+function closeEvidenceModal() { document.getElementById('evidenceModal').classList.remove('open'); }
+
+async function addEvidence() {
+  const title = document.getElementById('evidenceTitle').value.trim();
+  const text  = document.getElementById('evidenceText').value.trim();
+  if (!text) { showToast('Write your evidence first'); return; }
+  const ok = await saveEvidenceEntry(title, text);
+  if (ok) {
+    document.getElementById('evidenceTitle').value = '';
+    document.getElementById('evidenceText').value  = '';
+    closeEvidenceModal();
+    showToast('+30 XP \u00b7 Evidence recorded \u2726');
+  } else {
+    showToast('Could not save. Try again.');
+  }
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() =&gt; t.classList.remove('show'), 2800);
+}
+
+// ─── INIT ───
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  const target = document.getElementById('screen-landing');
+  target.style.display = 'flex';
+  requestAnimationFrame(() =&gt; { target.style.opacity = '1'; target.classList.add('active'); });
+  initAuth();
+});
+
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  document.getElementById('evidenceModal').addEventListener('click', function(e) {
+    if (e.target === this) closeEvidenceModal();
+  });
+});
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</body>
+</html>
